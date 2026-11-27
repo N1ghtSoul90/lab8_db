@@ -38,6 +38,3 @@ jobs:
         with:
           name: lab8_db-windows
           path: dist/
-        with:
-          name: lab8_db-windows
-          path: dist/
