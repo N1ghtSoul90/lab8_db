@@ -10,12 +10,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - uses: jurplel/install-qt-action@v4
         with:
           version: '6.7.3'
           host: 'windows'
           target: 'desktop'
-          arch: 'win64_msvc2022_64'
+          arch: 'win64_msvc2019_64'
 
       - name: Configure
         run: cmake -B build -DCMAKE_PREFIX_PATH="${{ env.Qt6_DIR }}"
@@ -31,6 +35,9 @@ jobs:
           windeployqt --release --no-translations dist/lab8_db.exe
 
       - uses: actions/upload-artifact@v4
+        with:
+          name: lab8_db-windows
+          path: dist/
         with:
           name: lab8_db-windows
           path: dist/
